@@ -210,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('a[href*="Pusu_IPTV_Setup.exe"], .btn-header-download').forEach(btn => {
         btn.addEventListener('click', (e) => {
             e.preventDefault();
-            window.location.href = 'https://github.com/Okan707/pusu.iptv/releases/download/19.4.0/Pusu_IPTV_Setup.exe';
+            window.location.href = 'https://github.com/Okan707/pusu.iptv/releases/download/19.5.0/Pusu_IPTV_Setup.exe';
         });
     });
 });
