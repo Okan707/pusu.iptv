@@ -11,7 +11,10 @@
             if (currentUrl.indexOf('Pusu_IPTV_Setup.exe') !== -1) {
                 window.location.replace(downloadUrl);
             } else {
-                window.location.replace('https://okan707.github.io/pusu.iptv/');
+                var fallbackUrl = window.location.hostname.indexOf('github.io') !== -1
+                    ? 'https://okan707.github.io/pusu.iptv/'
+                    : '/';
+                window.location.replace(fallbackUrl);
             }
         })();
     </script>
