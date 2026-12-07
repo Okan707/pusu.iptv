@@ -688,6 +688,19 @@ img {
     background: radial-gradient(circle at 50% 40%, rgba(56, 189, 248, 0.14), rgba(9, 9, 13, 0.96) 75%);
 }
 
+.scene-app-shot {
+    padding: 0;
+    background: #F4F5F7;
+}
+
+.scene-app-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+}
+
 .scene-caption {
     position: relative;
     z-index: 3;
