@@ -690,6 +690,10 @@ img {
 
 .scene-app-shot {
     padding: 0;
+    background: #111319;
+}
+
+[data-theme="light"] .scene-app-shot {
     background: #F4F5F7;
 }
 
@@ -699,6 +703,24 @@ img {
     object-fit: cover;
     object-position: top center;
     display: block;
+}
+
+.anim-triggers-compact {
+    gap: 0.5rem;
+}
+
+.anim-triggers-compact .anim-trigger-btn {
+    padding: 0.58rem 0.85rem;
+}
+
+.anim-triggers-compact .at-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 0.9rem;
+}
+
+.anim-triggers-compact .at-text strong {
+    font-size: 0.86rem;
 }
 
 .scene-caption {

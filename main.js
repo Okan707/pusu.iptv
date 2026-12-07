@@ -21,6 +21,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (heroThemeImage) {
             heroThemeImage.src = theme === 'dark' ? 'windows_screen.png?v=20.0.0' : 'android_screen.png?v=20.0.0';
         }
+        document.querySelectorAll('.scene-app-img[data-dark][data-light]').forEach(img => {
+            img.src = theme === 'dark' ? img.dataset.dark : img.dataset.light;
+        });
     };
 
     const currentTheme = document.documentElement.getAttribute('data-theme') || localStorage.getItem('pusu_theme') || 'dark';

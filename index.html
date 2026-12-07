@@ -36,8 +36,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preload" href="Canada.otf" as="font" type="font/otf" crossorigin>
-    <link rel="stylesheet" href="style.css?v=20.6.0">
-    <link rel="stylesheet" href="css/style.css?v=20.6.0">
+    <link rel="stylesheet" href="style.css?v=20.7.0">
+    <link rel="stylesheet" href="css/style.css?v=20.7.0">
 </head>
 
 <body>
@@ -195,127 +195,167 @@
             </div>
 
             <div class="anim-showcase-wrap reveal-fade-up" id="animShowcase">
-                <!-- Sol: Gerçek Uygulama İçi Ekran Görüntüleri (6 Sahne Otomatik & Tıklamalı Geçiş) -->
+                <!-- Sol: Gerçek Uygulama İçi Ekran Görüntüleri (Smokin Karanlık & Angora Aydınlık Destekli) -->
                 <div class="anim-stage-card">
-                    <!-- Sahne 0: Canlı TV & Oynatıcı -->
+                    <!-- Sahne 0: Ana Menü -->
                     <div class="anim-scene active" data-scene="0">
                         <div class="scene-visual scene-app-shot">
-                            <img src="app_canli_tv.png?v=20.6.0" alt="Püsü IPTV Canlı TV ve Oynatıcı" class="scene-app-img">
+                            <img src="app_anamenu_dark.png?v=20.7.0" data-dark="app_anamenu_dark.png?v=20.7.0" data-light="app_anamenu.png?v=20.7.0" alt="Püsü IPTV Ana Menü" class="scene-app-img">
                         </div>
                         <div class="scene-caption">
-                            <span class="bento-tag">HIZLI KATEGORİ &amp; YAYIN AKIŞI</span>
-                            <h3>Canlı TV &amp; Donanım Hızlandırmalı Oynatıcı</h3>
+                            <span class="bento-tag">ANA MENÜ • SMOKİN &amp; ANGORA</span>
+                            <h3>Canlı TV, Filmler, Diziler &amp; Seçenekler</h3>
                         </div>
                     </div>
 
-                    <!-- Sahne 1: Püsü / Sinema -->
+                    <!-- Sahne 1: Canlı TV & Oynatıcı -->
                     <div class="anim-scene" data-scene="1">
                         <div class="scene-visual scene-app-shot">
-                            <img src="app_sinema.png?v=20.6.0" alt="Püsü IPTV Sinema ve VOD Kataloğu" class="scene-app-img">
+                            <img src="app_canli_tv_dark.png?v=20.7.0" data-dark="app_canli_tv_dark.png?v=20.7.0" data-light="app_canli_tv.png?v=20.7.0" alt="Püsü IPTV Canlı TV ve Oynatıcı" class="scene-app-img">
+                        </div>
+                        <div class="scene-caption">
+                            <span class="bento-tag">CANLI TV &amp; EPG YAYIN AKIŞI</span>
+                            <h3>4K UHD Canlı Yayın &amp; Anında Kanal Geçişi</h3>
+                        </div>
+                    </div>
+
+                    <!-- Sahne 2: Püsü / Sinema -->
+                    <div class="anim-scene" data-scene="2">
+                        <div class="scene-visual scene-app-shot">
+                            <img src="app_sinema_dark.png?v=20.7.0" data-dark="app_sinema_dark.png?v=20.7.0" data-light="app_sinema.png?v=20.7.0" alt="Püsü IPTV Sinema ve VOD Kataloğu" class="scene-app-img">
                         </div>
                         <div class="scene-caption">
                             <span class="bento-tag">PÜSÜ / SİNEMA KATALOĞU</span>
-                            <h3>Kategori Filtreleme &amp; Puanlı Film Arşivi</h3>
+                            <h3>Kategorili Sinema &amp; 4K VOD Arşivi</h3>
                         </div>
                     </div>
 
-                    <!-- Sahne 2: Sinema Seçenekleri -->
-                    <div class="anim-scene" data-scene="2">
-                        <div class="scene-visual scene-app-shot">
-                            <img src="app_secenekler.png?v=20.6.0" alt="Püsü IPTV Seçenekler — MPV Player ve Sıralama" class="scene-app-img">
-                        </div>
-                        <div class="scene-caption">
-                            <span class="bento-tag">SEÇENEKLER • MPV &amp; DECODER</span>
-                            <h3>Kategori Önceliği, Favori Sıralama &amp; Özel Liste</h3>
-                        </div>
-                    </div>
-
-                    <!-- Sahne 3: Profil Yönetimi & Bulut Yedekleme -->
+                    <!-- Sahne 3: Canlı TV Seçenekleri -->
                     <div class="anim-scene" data-scene="3">
                         <div class="scene-visual scene-app-shot">
-                            <img src="app_profil.png?v=20.6.0" alt="Püsü IPTV Profil Yönetimi ve Bulut Yedekleme" class="scene-app-img">
+                            <img src="app_secenekler_dark.png?v=20.7.0" data-dark="app_secenekler_dark.png?v=20.7.0" data-light="app_secenekler.png?v=20.7.0" alt="Püsü IPTV Canlı TV Seçenekleri" class="scene-app-img">
+                        </div>
+                        <div class="scene-caption">
+                            <span class="bento-tag">PÜSÜ / CANLI TV SEÇENEKLERİ</span>
+                            <h3>Arka Planda Oynatma, EPG &amp; Favori Sıralama</h3>
+                        </div>
+                    </div>
+
+                    <!-- Sahne 4: Bağlantı Ayarları -->
+                    <div class="anim-scene" data-scene="4">
+                        <div class="scene-visual scene-app-shot">
+                            <img src="app_baglanti_dark.png?v=20.7.0" data-dark="app_baglanti_dark.png?v=20.7.0" data-light="app_baglanti.png?v=20.7.0" alt="Püsü IPTV Bağlantı Ayarları" class="scene-app-img">
+                        </div>
+                        <div class="scene-caption">
+                            <span class="bento-tag">BAĞLANTI AYARLARI • ÇOKLU PORTAL</span>
+                            <h3>Portal Önceliklendirme, Sıralama &amp; Otomatik Güncelleme</h3>
+                        </div>
+                    </div>
+
+                    <!-- Sahne 5: Profil Yönetimi -->
+                    <div class="anim-scene" data-scene="5">
+                        <div class="scene-visual scene-app-shot">
+                            <img src="app_profil_dark.png?v=20.7.0" data-dark="app_profil_dark.png?v=20.7.0" data-light="app_profil.png?v=20.7.0" alt="Püsü IPTV Profil Yönetimi ve Bulut Yedekleme" class="scene-app-img">
                         </div>
                         <div class="scene-caption">
                             <span class="bento-tag">PROFİL YÖNETİMİ • BULUT SENKRON</span>
-                            <h3>Buluttan Veri Al &amp; Buluta Yedekle</h3>
+                            <h3>Buluttan Veri Al &amp; Buluta Veri Gönder</h3>
                         </div>
                     </div>
 
-                    <!-- Sahne 4: Tema ve Görsel Ayarları -->
-                    <div class="anim-scene" data-scene="4">
+                    <!-- Sahne 6: Tema ve Görsel Ayarları -->
+                    <div class="anim-scene" data-scene="6">
                         <div class="scene-visual scene-app-shot">
-                            <img src="app_tema.png?v=20.6.0" alt="Püsü IPTV Tema ve Görsel Ayarları" class="scene-app-img">
+                            <img src="app_tema_dark.png?v=20.7.0" data-dark="app_tema_dark.png?v=20.7.0" data-light="app_tema.png?v=20.7.0" alt="Püsü IPTV Tema ve Görsel Ayarları" class="scene-app-img">
                         </div>
                         <div class="scene-caption">
                             <span class="bento-tag">TEMA VE GÖRSEL AYARLARI</span>
-                            <h3>Tema Rengi, Uygulama Logosu, Font &amp; Göz Koruyucu</h3>
+                            <h3>Tema Rengi, Vurgu, Uygulama İkonu, Font &amp; Göz Koruyucu</h3>
                         </div>
                     </div>
 
-                    <!-- Sahne 5: Diğer Ayarlar -->
-                    <div class="anim-scene" data-scene="5">
+                    <!-- Sahne 7: Diğer Ayarlar -->
+                    <div class="anim-scene" data-scene="7">
                         <div class="scene-visual scene-app-shot">
-                            <img src="app_ayarlar.png?v=20.6.0" alt="Püsü IPTV Diğer Ayarlar" class="scene-app-img">
+                            <img src="app_ayarlar_dark.png?v=20.7.0" data-dark="app_ayarlar_dark.png?v=20.7.0" data-light="app_ayarlar.png?v=20.7.0" alt="Püsü IPTV Diğer Ayarlar" class="scene-app-img">
                         </div>
                         <div class="scene-caption">
                             <span class="bento-tag">DİĞER AYARLAR • KONTROL MERKEZİ</span>
-                            <h3>Otomatik Başlatma, Uyku Modu &amp; Cihaz Destek Kodu</h3>
+                            <h3>TV/Dokunmatik Mod, Ebeveyn Kilidi, Uyku Modu &amp; Otomatik Başlatma</h3>
                         </div>
                     </div>
                 </div>
 
-                <!-- Sağ: Uygulama İçi Özellik Seçici Liste -->
-                <div class="anim-triggers-col">
+                <!-- Sağ: Uygulama İçi Özellik Seçici Liste (8 Gerçek Ekran) -->
+                <div class="anim-triggers-col anim-triggers-compact">
                     <button class="anim-trigger-btn active" data-target="0">
-                        <div class="at-icon"><i class="fas fa-tv"></i></div>
+                        <div class="at-icon"><i class="fas fa-house"></i></div>
                         <div class="at-text">
-                            <span class="mono-xs">01 // CANLI TV &amp; OYNATICI</span>
-                            <strong>Canlı Yayın &amp; Anında Kanal Geçişi</strong>
+                            <span class="mono-xs">01 // ANA MENÜ</span>
+                            <strong>Canlı TV, Filmler, Diziler &amp; Seçenekler</strong>
                         </div>
                         <div class="at-progress"><span class="at-bar"></span></div>
                     </button>
 
                     <button class="anim-trigger-btn" data-target="1">
-                        <div class="at-icon"><i class="fas fa-film"></i></div>
+                        <div class="at-icon"><i class="fas fa-tv"></i></div>
                         <div class="at-text">
-                            <span class="mono-xs">02 // PÜSÜ / SİNEMA</span>
-                            <strong>Sinema &amp; Geniş VOD Arşivi</strong>
+                            <span class="mono-xs">02 // CANLI TV &amp; OYNATICI</span>
+                            <strong>4K UHD Canlı Yayın &amp; EPG Akışı</strong>
                         </div>
                         <div class="at-progress"><span class="at-bar"></span></div>
                     </button>
 
                     <button class="anim-trigger-btn" data-target="2">
-                        <div class="at-icon"><i class="fas fa-sliders"></i></div>
+                        <div class="at-icon"><i class="fas fa-film"></i></div>
                         <div class="at-text">
-                            <span class="mono-xs">03 // SEÇENEKLER</span>
-                            <strong>MPV Oynatıcı, Kategori &amp; Favori Sıralama</strong>
+                            <span class="mono-xs">03 // PÜSÜ / SİNEMA</span>
+                            <strong>Kategorili Sinema &amp; 4K VOD Arşivi</strong>
                         </div>
                         <div class="at-progress"><span class="at-bar"></span></div>
                     </button>
 
                     <button class="anim-trigger-btn" data-target="3">
-                        <div class="at-icon"><i class="fas fa-cloud-arrow-up"></i></div>
+                        <div class="at-icon"><i class="fas fa-sliders"></i></div>
                         <div class="at-text">
-                            <span class="mono-xs">04 // PROFİL YÖNETİMİ</span>
-                            <strong>Buluttan Veri Al &amp; Buluta Yedekle</strong>
+                            <span class="mono-xs">04 // CANLI TV SEÇENEKLERİ</span>
+                            <strong>Arka Planda Oynatma, EPG &amp; Sıralama</strong>
                         </div>
                         <div class="at-progress"><span class="at-bar"></span></div>
                     </button>
 
                     <button class="anim-trigger-btn" data-target="4">
-                        <div class="at-icon"><i class="fas fa-palette"></i></div>
+                        <div class="at-icon"><i class="fas fa-wifi"></i></div>
                         <div class="at-text">
-                            <span class="mono-xs">05 // TEMA VE GÖRSEL AYARLARI</span>
-                            <strong>Tema Rengi, Vurgu, Font &amp; Göz Koruyucu</strong>
+                            <span class="mono-xs">05 // BAĞLANTI AYARLARI</span>
+                            <strong>Çoklu Portal Yönetimi &amp; Sıralama</strong>
                         </div>
                         <div class="at-progress"><span class="at-bar"></span></div>
                     </button>
 
                     <button class="anim-trigger-btn" data-target="5">
+                        <div class="at-icon"><i class="fas fa-cloud-arrow-up"></i></div>
+                        <div class="at-text">
+                            <span class="mono-xs">06 // PROFİL YÖNETİMİ</span>
+                            <strong>Buluttan Veri Al &amp; Buluta Yedekle</strong>
+                        </div>
+                        <div class="at-progress"><span class="at-bar"></span></div>
+                    </button>
+
+                    <button class="anim-trigger-btn" data-target="6">
+                        <div class="at-icon"><i class="fas fa-palette"></i></div>
+                        <div class="at-text">
+                            <span class="mono-xs">07 // TEMA VE GÖRSEL AYARLARI</span>
+                            <strong>Tema, Vurgu, Font &amp; Göz Koruyucu</strong>
+                        </div>
+                        <div class="at-progress"><span class="at-bar"></span></div>
+                    </button>
+
+                    <button class="anim-trigger-btn" data-target="7">
                         <div class="at-icon"><i class="fas fa-gear"></i></div>
                         <div class="at-text">
-                            <span class="mono-xs">06 // DİĞER AYARLAR</span>
-                            <strong>Otomatik Başlatma, Uyku Modu &amp; Destek</strong>
+                            <span class="mono-xs">08 // DİĞER AYARLAR</span>
+                            <strong>TV/Dokunmatik Mod &amp; Ebeveyn Kilidi</strong>
                         </div>
                         <div class="at-progress"><span class="at-bar"></span></div>
                     </button>
@@ -394,7 +434,7 @@
         </div>
     </footer>
 
-    <script src="main.js?v=20.4.0"></script>
+    <script src="main.js?v=20.7.0"></script>
 </body>
 
 </html>
