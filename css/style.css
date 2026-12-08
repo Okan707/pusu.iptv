@@ -1258,6 +1258,338 @@ img {
 }
 
 /* ==========================================================================
+   03 // PÜSÜ PREMIUM — AVANTAJLAR & FİYATLANDIRMA (SMOKİN & ANGORA UYUMLU)
+   ========================================================================== */
+
+.premium-perks-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.prem-perk-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.95rem;
+    padding: 1.25rem 1.3rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    transition: var(--transition-fast);
+}
+
+.prem-perk-card:hover {
+    border-color: var(--accent-cyan);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-studio);
+}
+
+.prem-perk-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    color: var(--accent-cyan);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+[data-theme="light"] .prem-perk-icon {
+    background: rgba(2, 132, 199, 0.1);
+    border-color: rgba(2, 132, 199, 0.22);
+    color: #0284C7;
+}
+
+.prem-perk-card h3 {
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--text-white);
+    margin-bottom: 0.3rem;
+}
+
+.prem-perk-card p {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.premium-pricing-wrap {
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 1.6rem;
+    box-shadow: var(--shadow-studio);
+}
+
+.pricing-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.35rem;
+    border-bottom: 1px solid var(--border-hairline);
+}
+
+.pricing-panel-title {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.pricing-panel-title > i {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: #10B981;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+.pricing-panel-title h3 {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--text-white);
+    margin-top: 0.15rem;
+}
+
+.pricing-trial-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.48rem 0.95rem;
+    border-radius: 99px;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    color: #10B981;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+[data-theme="light"] .pricing-trial-pill {
+    color: #047857;
+    background: rgba(16, 185, 129, 0.1);
+}
+
+.trial-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #10B981;
+    box-shadow: 0 0 8px #10B981;
+    animation: pulseLed 1.6s infinite;
+}
+
+.pricing-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.price-card {
+    background: var(--bg-obsidian);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    padding: 1.35rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    transition: var(--transition-fast);
+}
+
+.price-card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-3px);
+}
+
+.price-card.price-featured {
+    border-color: var(--accent-cyan);
+    background: linear-gradient(180deg, rgba(56, 189, 248, 0.1) 0%, var(--bg-obsidian) 100%);
+    box-shadow: 0 12px 30px -10px rgba(56, 189, 248, 0.22);
+}
+
+[data-theme="light"] .price-card.price-featured {
+    background: linear-gradient(180deg, rgba(2, 132, 199, 0.08) 0%, #FFFFFF 100%);
+    border-color: #0284C7;
+}
+
+.price-card.price-annual {
+    border-color: rgba(245, 158, 11, 0.45);
+}
+
+.price-badge-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.price-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.badge-emerald { color: #10B981; }
+.badge-cyan { color: #38BDF8; }
+.badge-amber { color: #F59E0B; }
+
+[data-theme="light"] .badge-emerald { color: #047857; }
+[data-theme="light"] .badge-cyan { color: #0369A1; }
+[data-theme="light"] .badge-amber { color: #B45309; }
+
+.price-save-pill {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 800;
+    padding: 0.18rem 0.45rem;
+    border-radius: 4px;
+    background: rgba(56, 189, 248, 0.16);
+    color: #38BDF8;
+}
+
+[data-theme="light"] .price-save-pill {
+    background: rgba(2, 132, 199, 0.12);
+    color: #0369A1;
+}
+
+.price-save-pill.save-gold {
+    background: rgba(245, 158, 11, 0.16);
+    color: #F59E0B;
+}
+
+[data-theme="light"] .price-save-pill.save-gold {
+    background: rgba(217, 119, 6, 0.14);
+    color: #B45309;
+}
+
+.price-amount {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    margin: 0.85rem 0 0.55rem;
+}
+
+.price-amount strong {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text-white);
+    line-height: 1;
+}
+
+.price-amount span {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.price-note {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+}
+
+.price-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    height: 42px;
+    border-radius: var(--radius-sm);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-white);
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    transition: var(--transition-fast);
+}
+
+.price-cta:hover {
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+}
+
+.price-cta-primary {
+    background: var(--accent-cyan);
+    border-color: var(--accent-cyan);
+    color: #09090B;
+}
+
+.price-cta-primary:hover {
+    background: #7DD3FC;
+    border-color: #7DD3FC;
+    color: #09090B;
+}
+
+[data-theme="light"] .price-cta-primary {
+    background: #0284C7;
+    border-color: #0284C7;
+    color: #FFFFFF;
+}
+
+[data-theme="light"] .price-cta-primary:hover {
+    background: #0369A1;
+    border-color: #0369A1;
+    color: #FFFFFF;
+}
+
+.pricing-footnote {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-hairline);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.pricing-footnote i {
+    color: #10B981;
+    flex-shrink: 0;
+}
+
+@media (max-width: 1080px) {
+    .premium-perks-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .pricing-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .premium-perks-grid,
+    .pricing-cards-grid {
+        grid-template-columns: 1fr;
+    }
+    .premium-pricing-wrap {
+        padding: 1.2rem;
+    }
+}
+
+/* ==========================================================================
    04 // EKOSİSTEM: PÜSKÜL & DİĞER UYGULAMALAR (TAM SİMETRİK YAPI)
    ========================================================================== */
 
