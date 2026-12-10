@@ -216,4 +216,18 @@ document.addEventListener('DOMContentLoaded', () => {
             window.location.href = 'https://github.com/Okan707/pusu.iptv/releases/download/19.5.0/Pusu_IPTV_Setup.exe';
         });
     });
+
+    // 9. Apple Liquid Glass Dynamic Specular Light Tracking
+    const glassSurfaces = document.querySelectorAll(
+        '.studio-frame-outer, .theme-screen-card, .anim-stage-card, .prem-perk-card, .premium-pricing-wrap, .price-card, .eco-sym-card'
+    );
+    glassSurfaces.forEach(card => {
+        card.addEventListener('pointermove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mx', `${x}px`);
+            card.style.setProperty('--my', `${y}px`);
+        }, { passive: true });
+    });
 });
