@@ -219,7 +219,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 9. Apple Liquid Glass Dynamic Specular Light Tracking
     const glassSurfaces = document.querySelectorAll(
-        '.studio-frame-outer, .theme-screen-card, .anim-stage-card, .prem-perk-card, .premium-pricing-wrap, .price-card, .eco-sym-card'
+        '.studio-frame-outer, .theme-screen-card, .anim-stage-card, .prem-perk-card, .premium-pricing-wrap, .price-card, .eco-sym-card, .faq-column-card'
     );
     glassSurfaces.forEach(card => {
         card.addEventListener('pointermove', (e) => {
@@ -229,5 +229,26 @@ document.addEventListener('DOMContentLoaded', () => {
             card.style.setProperty('--mx', `${x}px`);
             card.style.setProperty('--my', `${y}px`);
         }, { passive: true });
+    });
+
+    // 10. Separate FAQ Accordions (Windows & Android)
+    document.querySelectorAll('.faq-column-card').forEach(group => {
+        const items = group.querySelectorAll('.faq-item');
+        items.forEach(item => {
+            const btn = item.querySelector('.faq-q');
+            if (!btn) return;
+            btn.addEventListener('click', () => {
+                const isOpen = item.classList.contains('open');
+                items.forEach(other => {
+                    other.classList.remove('open');
+                    const otherBtn = other.querySelector('.faq-q');
+                    if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+                });
+                if (!isOpen) {
+                    item.classList.add('open');
+                    btn.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
     });
 });
