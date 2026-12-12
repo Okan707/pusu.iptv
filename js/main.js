@@ -10,16 +10,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const themeToggleBtn = document.getElementById('themeToggleBtn');
     const themeToggleLabel = document.getElementById('themeToggleLabel');
 
-    // 0. Smokin (Dark) / Angora (Light) Theme Switcher
+    // 0. Gölge (Dark) / Pamuk (Light) Theme Switcher
     const heroThemeImage = document.getElementById('heroThemeImage');
     const applyTheme = (theme) => {
         document.documentElement.setAttribute('data-theme', theme);
         localStorage.setItem('pusu_theme', theme);
         if (themeToggleLabel) {
-            themeToggleLabel.textContent = theme === 'dark' ? 'Angora' : 'Smokin';
+            themeToggleLabel.textContent = theme === 'dark' ? 'Pamuk' : 'Gölge';
         }
         if (heroThemeImage) {
-            heroThemeImage.src = theme === 'dark' ? 'windows_screen.png?v=21.2.0' : 'android_screen.png?v=21.2.0';
+            heroThemeImage.src = theme === 'dark' ? 'windows_screen.png?v=21.4.0' : 'android_screen.png?v=21.4.0';
         }
         document.querySelectorAll('.scene-app-img[data-dark][data-light]').forEach(img => {
             img.src = theme === 'dark' ? img.dataset.dark : img.dataset.light;
