@@ -2028,7 +2028,7 @@ body {
     position: sticky;
     top: 14px;
     width: calc(100% - 2rem);
-    max-width: 1320px;
+    max-width: 1360px;
     margin: 14px auto 0;
     border-radius: 999px;
     background: var(--lg-surface-strong);
@@ -2152,7 +2152,7 @@ body {
     color: #FFFFFF !important;
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1340px) {
     .header-actions a[aria-label="Facebook"] span,
     .header-actions a[aria-label="Telegram"] span {
         display: none;
