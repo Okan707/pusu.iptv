@@ -209,13 +209,7 @@ document.addEventListener('DOMContentLoaded', () => {
         window.location.replace('gizlilik.html');
     }
 
-    // 8. Release Download Redirect for Windows Setup
-    document.querySelectorAll('a[href*="Pusu_IPTV_Setup.exe"], .btn-header-download').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            e.preventDefault();
-            window.location.href = 'https://github.com/Okan707/pusu.iptv/releases/download/19.5.0/Pusu_IPTV_Setup.exe';
-        });
-    });
+    // 8. Windows indirmeleri artık Microsoft Store üzerinden (butonlar doğrudan mağazaya bağlı)
 
     // 9. Apple Liquid Glass Dynamic Specular Light Tracking
     const glassSurfaces = document.querySelectorAll(
