@@ -213,7 +213,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 9. Apple Liquid Glass Dynamic Specular Light Tracking
     const glassSurfaces = document.querySelectorAll(
-        '.studio-frame-outer, .theme-screen-card, .anim-stage-card, .prem-perk-card, .premium-pricing-wrap, .price-card, .eco-sym-card, .faq-column-card'
+        '.studio-frame-outer, .theme-screen-card, .anim-stage-card, .prem-perk-card, .premium-pricing-wrap, .price-card, .eco-sym-card, .faq-column-card, .store-card'
     );
     glassSurfaces.forEach(card => {
         card.addEventListener('pointermove', (e) => {
