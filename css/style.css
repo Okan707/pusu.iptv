@@ -1564,6 +1564,17 @@ img {
     color: var(--accent-cyan);
 }
 
+/* Google Play + App Store abonelik butonları */
+.price-cta-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.price-cta-group .price-cta i {
+    font-size: 1rem;
+}
+
 .price-cta-primary {
     background: var(--accent-cyan);
     border-color: var(--accent-cyan);
