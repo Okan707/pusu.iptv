@@ -36,8 +36,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preload" href="Canada.otf" as="font" type="font/otf" crossorigin>
-    <link rel="stylesheet" href="style.css?v=21.8.0">
-    <link rel="stylesheet" href="css/style.css?v=21.8.0">
+    <link rel="stylesheet" href="style.css?v=21.9.0">
+    <link rel="stylesheet" href="css/style.css?v=21.9.0">
     <style id="pusuGateStyle">
         /* ===== PÜSÜ — Açılış Mağaza Penceresi (Gölge & Pamuk uyumlu) ===== */
         html.pg-lock, html.pg-lock body { overflow: hidden; }
@@ -828,34 +828,53 @@
                 </div>
 
                 <div class="pricing-cards-grid">
-                    <!-- Plan 1: 7 Gün Ücretsiz Deneme + Aylık -->
+                    <!-- Plan 1: 7 Gün Ücretsiz Deneme -->
                     <div class="price-card price-trial">
                         <div class="price-card-top">
-                            <span class="price-badge badge-emerald">7 GÜN ÜCRETSİZ DENEME + AYLIK</span>
-                            <div class="price-amount">
-                                <strong>100 ₺</strong>
-                                <span>/ ay</span>
+                            <div class="price-badge-row">
+                                <span class="price-badge badge-emerald">7 GÜN DENEME</span>
+                                <span class="price-save-pill">ÜCRETSİZ</span>
                             </div>
-                            <p class="price-note">İlk 7 gün tamamen ücretsiz deneyin, dilediğiniz an iptal edin.</p>
+                            <div class="price-amount">
+                                <strong>0 ₺</strong>
+                                <span>/ 7 gün</span>
+                            </div>
+                            <p class="price-note">Deneme bitince 1 Aylık plan (99,99 ₺/ay) başlar • Deneme içinde iptal ederseniz ücret yansımaz.</p>
                         </div>
                         <a href="https://play.google.com/store/apps/details?id=com.pusu.iptv&hl=tr" target="_blank" rel="noopener noreferrer" class="price-cta">
                             <i class="fab fa-google-play"></i>
-                            <span>7 Gün Ücretsiz Başla</span>
+                            <span>Ücretsiz Başlat</span>
                         </a>
                     </div>
 
-                    <!-- Plan 2: 3 Aylık Abonelik (En Avantajlı) -->
+                    <!-- Plan 2: 1 Aylık Abonelik -->
+                    <div class="price-card">
+                        <div class="price-card-top">
+                            <span class="price-badge badge-cyan">1 AYLIK ABONELİK</span>
+                            <div class="price-amount">
+                                <strong>99,99 ₺</strong>
+                                <span>/ ay</span>
+                            </div>
+                            <p class="price-note">Aylık yenilenir • Dilediğiniz an mağaza hesabınızdan iptal edin.</p>
+                        </div>
+                        <a href="https://play.google.com/store/apps/details?id=com.pusu.iptv&hl=tr" target="_blank" rel="noopener noreferrer" class="price-cta">
+                            <i class="fab fa-google-play"></i>
+                            <span>Abone Ol</span>
+                        </a>
+                    </div>
+
+                    <!-- Plan 3: 3 Aylık Abonelik (Avantajlı) -->
                     <div class="price-card price-featured">
                         <div class="price-card-top">
                             <div class="price-badge-row">
                                 <span class="price-badge badge-cyan">3 AYLIK ABONELİK</span>
-                                <span class="price-save-pill">EN AVANTAJLI</span>
+                                <span class="price-save-pill">AVANTAJLI</span>
                             </div>
                             <div class="price-amount">
-                                <strong>200 ₺</strong>
+                                <strong>199,99 ₺</strong>
                                 <span>/ 3 ay</span>
                             </div>
-                            <p class="price-note">Aylık ~66,7 ₺'ye denk gelir • En çok tercih edilen ekonomik paket.</p>
+                            <p class="price-note">Aylık ~66,66 ₺'ye denk gelir • 3 ayda bir yenilenir.</p>
                         </div>
                         <a href="https://play.google.com/store/apps/details?id=com.pusu.iptv&hl=tr" target="_blank" rel="noopener noreferrer" class="price-cta price-cta-primary">
                             <i class="fab fa-google-play"></i>
@@ -863,15 +882,15 @@
                         </a>
                     </div>
 
-                    <!-- Plan 3: 6 Aylık Abonelik -->
+                    <!-- Plan 4: 6 Aylık Abonelik -->
                     <div class="price-card">
                         <div class="price-card-top">
                             <span class="price-badge badge-cyan">6 AYLIK ABONELİK</span>
                             <div class="price-amount">
-                                <strong>500 ₺</strong>
+                                <strong>499,99 ₺</strong>
                                 <span>/ 6 ay</span>
                             </div>
-                            <p class="price-note">Aylık ~83,3 ₺ • 6 ay boyunca kesintisiz reklamsız Premium erişim.</p>
+                            <p class="price-note">Aylık ~83,33 ₺ • 6 ayda bir yenilenir.</p>
                         </div>
                         <a href="https://play.google.com/store/apps/details?id=com.pusu.iptv&hl=tr" target="_blank" rel="noopener noreferrer" class="price-cta">
                             <i class="fab fa-google-play"></i>
@@ -879,18 +898,18 @@
                         </a>
                     </div>
 
-                    <!-- Plan 4: 1 Yıllık Abonelik -->
+                    <!-- Plan 5: 1 Yıllık Abonelik (En Popüler) -->
                     <div class="price-card price-annual">
                         <div class="price-card-top">
                             <div class="price-badge-row">
                                 <span class="price-badge badge-amber">1 YILLIK ABONELİK</span>
-                                <span class="price-save-pill save-gold">%25 TASARRUF</span>
+                                <span class="price-save-pill save-gold">EN POPÜLER</span>
                             </div>
                             <div class="price-amount">
-                                <strong>900 ₺</strong>
+                                <strong>899,99 ₺</strong>
                                 <span>/ yıl</span>
                             </div>
-                            <p class="price-note">Aylık 75 ₺ • Tüm yıl boyunca tek ödemeyle tam Premium güvencesi.</p>
+                            <p class="price-note">Aylık ~75 ₺ • Aylık plana göre %25 tasarruf • Yılda bir yenilenir.</p>
                         </div>
                         <a href="https://play.google.com/store/apps/details?id=com.pusu.iptv&hl=tr" target="_blank" rel="noopener noreferrer" class="price-cta">
                             <i class="fab fa-google-play"></i>
@@ -1036,7 +1055,7 @@
                                 <span>7. Premium abonelik ücretleri nedir ve nasıl iptal edilir?</span>
                                 <i class="fas fa-chevron-down"></i>
                             </button>
-                            <div class="faq-a"><p>Google Play aktif paketleri: Aylık <strong>100 ₺</strong> (7 gün ücretsiz deneme ile), 3 Aylık <strong>200 ₺</strong>, 6 Aylık <strong>500 ₺</strong> ve 1 Yıllık <strong>900 ₺</strong>'dir. Tüm abonelikler Google Play güvencesindedir ve Google Play hesabınızdan dilediğiniz an tek tıkla iptal edilebilir.</p></div>
+                            <div class="faq-a"><p>Aktif Premium paketleri: 7 Gün Deneme <strong>ücretsiz</strong> (ardından 99,99 ₺/ay), 1 Aylık <strong>99,99 ₺</strong>, 3 Aylık <strong>199,99 ₺</strong>, 6 Aylık <strong>499,99 ₺</strong> ve 1 Yıllık <strong>899,99 ₺</strong>'dir. Tüm abonelikler Google Play güvencesindedir ve Google Play hesabınızdan dilediğiniz an tek tıkla iptal edilebilir.</p></div>
                         </div>
 
                         <div class="faq-item">
