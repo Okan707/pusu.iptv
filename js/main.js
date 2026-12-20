@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
             themeToggleLabel.textContent = theme === 'dark' ? 'Pamuk' : 'Gölge';
         }
         if (heroThemeImage) {
-            heroThemeImage.src = theme === 'dark' ? 'windows_screen.png?v=21.4.0' : 'android_screen.png?v=21.4.0';
+            heroThemeImage.src = theme === 'dark' ? 'windows_screen.png?v=22.0.0' : 'android_screen.png?v=22.0.0';
         }
         document.querySelectorAll('.scene-app-img[data-dark][data-light]').forEach(img => {
             img.src = theme === 'dark' ? img.dataset.dark : img.dataset.light;
