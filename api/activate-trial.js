@@ -34,6 +34,15 @@ module.exports = async (req, res) => {
 
     const nowMs = Date.now();
 
+    // 0. Yönetici tarafından kısıtlanmış hesapta deneme açılmasını engelle
+    const preVipSnap = await hubRef(`vip_emails/${emailKey}`).once("value");
+    const preVip = preVipSnap.val() || {};
+    if (preVip.admin_revoked === true) {
+      return res.status(403).json({
+        error: "Bu hesabın Premium erişimi yönetici tarafından kısıtlanmıştır.",
+      });
+    }
+
     // 1. Atomik e-posta deneme kilidi
     const emailTx = await hubRef(`vip_trials/${emailKey}`).transaction((cur) => {
       if (cur !== null) return;
@@ -107,6 +116,16 @@ module.exports = async (req, res) => {
       vip_product_id: "pusu_premium_deneme_7gun",
       referral_code: generateReferralCode(email),
       updated_at: nowMs,
+    });
+
+    // Denemeyi başlatan cihazı aktif cihaz slotlarına kaydet
+    await hubRef(`vip_emails/${emailKey}/active_devices/${hwUid}`).update({
+      hw_uid: hwUid,
+      device_id: deviceId,
+      support_code: supportCode,
+      platform,
+      first_seen: nowMs,
+      last_seen: nowMs,
     });
 
     const orderId = `vip_${nowMs}_${supportCode || "SRV"}`;
