@@ -23,18 +23,114 @@ const ALLOWED_PLANS = {
 
 const MAX_EXPIRY_FUTURE_MS = 400 * 86400000; // Maksimum 400 gün ileriye izin ver
 
-function decodeStoreKit2JwsPayload(jws) {
-  try {
-    if (typeof jws !== "string") return null;
-    const parts = jws.split(".");
-    if (parts.length !== 3) return null;
-    const payloadJson = Buffer.from(parts[1], "base64url").toString("utf8");
-    const payload = JSON.parse(payloadJson);
-    if (!payload || typeof payload !== "object") return null;
-    return payload;
-  } catch {
-    return null;
+// Resmi Apple Root CA - G3 SHA-256 parmak izi (https://www.apple.com/certificateauthority/AppleRootCA-G3.cer)
+const APPLE_ROOT_CA_G3_FINGERPRINT256 =
+  "63:34:3A:BF:B8:9A:6A:03:EB:B5:7E:9B:3F:5F:A7:BE:7C:4F:5C:75:6F:30:17:B3:A8:C4:88:C3:65:3E:91:79";
+
+function normalizePlanKey(rawId) {
+  const id = String(rawId || "").trim();
+  if (id === "pusu_premium_yillik" || id === "pusu_vip_yillik") return "pusu_premium_yilik";
+  if (id === "pusu_vip_aylik") return "pusu_premium_aylik";
+  if (id === "pusu_vip_3aylik") return "pusu_premium_3aylik";
+  if (id === "pusu_vip_6aylik") return "pusu_premium_6aylik";
+  return id;
+}
+
+/**
+ * Apple StoreKit 2 JWS (SignedTransactionInfo) kriptografik doğrulaması:
+ * 1. Header alg === "ES256" ve x5c sertifika zinciri kontrolü
+ * 2. Zincirdeki her sertifikanın bir üst sertifika tarafından imzalandığının doğrulanması
+ * 3. Kök sertifikanın resmi Apple Root CA - G3 SHA-256 parmak iziyle birebir eşleşmesi
+ * 4. Yaprak sertifikanın açık anahtarıyla ES256 (IEEE P1363) JWS imzasının doğrulanması
+ */
+function verifyStoreKit2JwsCryptographically(jws, nowMs) {
+  if (typeof jws !== "string") {
+    return { ok: false, error: "JWS verisi eksik." };
   }
+  const parts = jws.split(".");
+  if (parts.length !== 3 || !parts[0] || !parts[1] || !parts[2]) {
+    return { ok: false, error: "Geçersiz JWS formatı." };
+  }
+
+  let header;
+  let payload;
+  try {
+    header = JSON.parse(Buffer.from(parts[0], "base64url").toString("utf8"));
+    payload = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8"));
+  } catch {
+    return { ok: false, error: "JWS JSON çözümlenemedi." };
+  }
+
+  if (!header || header.alg !== "ES256" || !Array.isArray(header.x5c) || header.x5c.length < 2 || header.x5c.length > 5) {
+    return { ok: false, error: "Geçersiz Apple JWS başlığı veya sertifika zinciri." };
+  }
+
+  let certs;
+  try {
+    certs = header.x5c.map((b64) => new crypto.X509Certificate(Buffer.from(String(b64), "base64")));
+  } catch {
+    return { ok: false, error: "Apple x5c sertifikaları ayrıştırılamadı." };
+  }
+
+  // Kök sertifika sabit Apple Root CA - G3 parmak iziyle eşleşmeli
+  const rootCert = certs[certs.length - 1];
+  if (String(rootCert.fingerprint256 || "").toUpperCase() !== APPLE_ROOT_CA_G3_FINGERPRINT256) {
+    return { ok: false, error: "Kök sertifika Apple Root CA - G3 ile eşleşmiyor." };
+  }
+
+  // Sertifika zinciri imza ve geçerlilik tarihi doğrulaması
+  const checkTimeMs = Number(payload?.signedDate || nowMs);
+  for (let i = 0; i < certs.length; i++) {
+    const validFromMs = Date.parse(certs[i].validFrom);
+    const validToMs = Date.parse(certs[i].validTo);
+    if (Number.isFinite(validFromMs) && Number.isFinite(validToMs)) {
+      if (checkTimeMs < validFromMs || checkTimeMs > validToMs) {
+        return { ok: false, error: "Apple imzalama sertifikasının geçerlilik süresi dolmuş." };
+      }
+    }
+    if (i < certs.length - 1) {
+      let chainOk = false;
+      try {
+        chainOk = certs[i].verify(certs[i + 1].publicKey);
+      } catch {
+        chainOk = false;
+      }
+      if (!chainOk) {
+        return { ok: false, error: "Apple sertifika zinciri doğrulaması başarısız." };
+      }
+    }
+  }
+
+  // Yaprak sertifika ile ES256 JWS imza doğrulaması
+  let sigOk = false;
+  try {
+    const signingInput = Buffer.from(`${parts[0]}.${parts[1]}`, "ascii");
+    const sigBytes = Buffer.from(parts[2], "base64url");
+    sigOk = crypto.verify(
+      "sha256",
+      signingInput,
+      { key: certs[0].publicKey, dsaEncoding: "ieee-p1363" },
+      sigBytes
+    );
+  } catch {
+    sigOk = false;
+  }
+
+  if (!sigOk) {
+    return { ok: false, error: "Apple StoreKit 2 kriptografik imza doğrulaması başarısız." };
+  }
+
+  if (!payload || typeof payload !== "object") {
+    return { ok: false, error: "JWS yükü geçersiz." };
+  }
+  if (payload.bundleId !== "com.pusu.iptv") {
+    return { ok: false, error: "Makbuz bu uygulamaya (com.pusu.iptv) ait değil." };
+  }
+  if (payload.revocationDate != null && Number(payload.revocationDate) > 0) {
+    return { ok: false, error: "Bu Apple aboneliği iade edilmiş veya iptal edilmiştir." };
+  }
+
+  return { ok: true, payload };
 }
 
 async function processReferralRewardAtomic({
@@ -208,19 +304,48 @@ module.exports = async (req, res) => {
       });
     }
 
-    // 2. StoreKit 2 JWS içeriği varsa ürün/paket/bitiş tutarlılığını doğrula
+    // 2. Apple StoreKit 2 JWS kriptografik doğrulaması (ES256 + x5c + Apple Root CA - G3)
+    const isIosRequest =
+      platform.toLowerCase().includes("ios") ||
+      sourceLabel.toLowerCase().includes("app store");
     let verifiedAbsoluteExp = null;
+    let verifiedPurchaseStatus = "server_verified";
+    let appleEnvironment = "";
+    let authoritativeTxId = purchaseId;
+
     if (verificationData && verificationData.split(".").length === 3) {
-      const jwsPayload = decodeStoreKit2JwsPayload(verificationData);
-      if (jwsPayload) {
-        if (jwsPayload.bundleId && jwsPayload.bundleId !== "com.pusu.iptv") {
-          return res.status(400).json({ error: "Geçersiz uygulama paketi makbuzu." });
+      const jwsCheck = verifyStoreKit2JwsCryptographically(verificationData, nowMs);
+      if (!jwsCheck.ok) {
+        return res.status(403).json({
+          error: jwsCheck.error || "Apple StoreKit 2 imza doğrulaması başarısız.",
+        });
+      }
+      const jwsPayload = jwsCheck.payload;
+      const jwsProductId = String(jwsPayload.productId || "").trim();
+      if (!jwsProductId || !ALLOWED_PLANS[jwsProductId]) {
+        return res.status(400).json({ error: "Makbuzdaki abonelik paketi geçersiz." });
+      }
+      if (normalizePlanKey(jwsProductId) !== normalizePlanKey(productId)) {
+        return res.status(400).json({ error: "Makbuzdaki ürün ile istenen paket uyuşmuyor." });
+      }
+      const jwsExp = Number(jwsPayload.expiresDate || 0);
+      if (jwsExp > 0) {
+        if (jwsExp <= nowMs) {
+          return res.status(400).json({ error: "Bu Apple aboneliğinin süresi dolmuştur." });
         }
-        const jwsExp = Number(jwsPayload.expiresDate || 0);
-        if (jwsExp > nowMs && jwsExp <= nowMs + MAX_EXPIRY_FUTURE_MS) {
+        if (jwsExp <= nowMs + MAX_EXPIRY_FUTURE_MS) {
           verifiedAbsoluteExp = jwsExp;
         }
       }
+      if (jwsPayload.transactionId) {
+        authoritativeTxId = String(jwsPayload.transactionId);
+      }
+      appleEnvironment = String(jwsPayload.environment || "");
+      verifiedPurchaseStatus = "apple_jws_verified";
+    } else if (isIosRequest && isUserInitiated) {
+      return res.status(403).json({
+        error: "Apple StoreKit 2 imzalı makbuz verisi eksik veya geçersiz.",
+      });
     }
 
     if (verifiedAbsoluteExp == null && body.absolute_expires_at_ms != null) {
@@ -231,7 +356,7 @@ module.exports = async (req, res) => {
     }
 
     // 3. Sunucu-taraflı tekrar kullanım (replay / gün katlama) koruması
-    const dedupSource = purchaseId || (verificationData.length >= 24 ? verificationData : "");
+    const dedupSource = authoritativeTxId || (verificationData.length >= 24 ? verificationData : "");
     if (dedupSource) {
       const purchaseHash = crypto
         .createHash("sha256")
@@ -323,13 +448,14 @@ module.exports = async (req, res) => {
       platform,
       email,
       product_id: productId,
-      purchase_id: purchaseId,
+      purchase_id: authoritativeTxId,
       plan_label: planConfig.title,
       price,
       duration_days: planConfig.days,
       expires_at: expiresAt,
       source: sourceLabel,
-      status: "server_verified",
+      ...(appleEnvironment ? { apple_environment: appleEnvironment } : {}),
+      status: verifiedPurchaseStatus,
       timestamp: nowMs,
     });
 
