@@ -1,6 +1,6 @@
 /* ==========================================================================
    PÜSÜ IPTV — Apple Liquid Glass Dual-Theme Stylesheet (v21.4.0)
-   Gölge (Dark Liquid Glass) & Pamuk (Light Liquid Glass)
+   Gölge (Dark Liquid Glass) & Hamur (Light Liquid Glass)
    ========================================================================== */
 
 @font-face {
@@ -68,7 +68,7 @@
     --transition-smooth: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* PAMUK — AYDINLIK LIQUID GLASS TEMASI */
+/* HAMUR — AYDINLIK LIQUID GLASS TEMASI */
 [data-theme="light"] {
     --bg-obsidian: #EAF0F9;
     --bg-elevated: rgba(255, 255, 255, 0.66);
@@ -93,7 +93,7 @@
     --border-strong: rgba(255, 255, 255, 0.85);
     --grid-line: rgba(15, 23, 42, 0.025);
 
-    /* Apple Liquid Glass Optical Tokens (Pamuk Light) */
+    /* Apple Liquid Glass Optical Tokens (Hamur Light) */
     --lg-blur: blur(30px) saturate(210%);
     --lg-surface: linear-gradient(155deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.44) 55%, rgba(255, 255, 255, 0.64) 100%);
     --lg-surface-strong: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(244, 248, 255, 0.68) 100%);
@@ -1292,7 +1292,7 @@ img {
 }
 
 /* ==========================================================================
-   03 // PÜSÜ PREMIUM — AVANTAJLAR & FİYATLANDIRMA (GÖLGE & PAMUK UYUMLU)
+   03 // PÜSÜ PREMIUM — AVANTAJLAR & FİYATLANDIRMA (GÖLGE & HAMUR UYUMLU)
    ========================================================================== */
 
 .premium-perks-grid {
@@ -1995,7 +1995,7 @@ img {
 
 /* ==========================================================================
    APPLE LIQUID GLASS LAYER (iOS 26 / macOS TAHOE AESTHETIC)
-   Gölge (Dark Liquid Glass) & Pamuk (Light Liquid Glass)
+   Gölge (Dark Liquid Glass) & Hamur (Light Liquid Glass)
    ========================================================================== */
 
 /* Rich Drifting Liquid Aurora Wallpaper Behind Glass */
